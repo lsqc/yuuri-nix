@@ -1,0 +1,30 @@
+name: flake-update
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+jobs:
+  update:
+    runs-on: native
+    env:
+      TOKEN: ${{ secrets.TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - run: |
+          export PATH=/run/current-system/sw/bin:/nix/var/nix/profiles/default/bin:$PATH
+          nix flake update
+
+      - run: |
+          export PATH=/run/current-system/sw/bin:/nix/var/nix/profiles/default/bin:$PATH
+
+          git config user.name forgejo-ci
+          git config user.email forgejo-ci@git.nya.vodka
+
+          git remote set-url origin "https://lsqc:${TOKEN}@git.nya.vodka/lsqc/yuuri-nix.git"
+          git commit -a -m 'nix flake update'
+          git push origin HEAD:trunk 

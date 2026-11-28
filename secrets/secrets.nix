@@ -13,11 +13,16 @@ in
   "kanidm-admin-password.age" = {
     publicKeys = keys.userKeys.regular.lsqc ++ keys.hostKeys.kanidm;
   };
+
   "grafana-oidc-client-secret.age" = {
     publicKeys = keys.userKeys.regular.lsqc ++ keys.hostKeys.prometheus ++ keys.hostKeys.kanidm;
   };
 
   "grafana-secret-key.age" = {
     publicKeys = keys.userKeys.regular.lsqc ++ keys.hostKeys.prometheus;
+  };
+
+  "forgejo-runner-token.age" = {
+    publicKeys = keys.userKeys.regular.lsqc ++ keys.hostKeys.forgejo-runner;
   };
 }

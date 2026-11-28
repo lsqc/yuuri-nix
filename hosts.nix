@@ -44,6 +44,9 @@ in
     jellyfin = {
       ip = "${prefixes.services.literal}::31f1";
     };
+    forgejo-runner = {
+      ip = "${prefixes.services.literal}::111";
+    };
   };
 
   vm = { };

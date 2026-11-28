@@ -1,0 +1,8 @@
+{
+  ...
+}:
+{
+  imports = [
+    ./forgejo-runner.nix
+  ];
+}

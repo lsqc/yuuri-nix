@@ -1,0 +1,61 @@
+
+@import "./theme-forgejo-dark.css";
+
+:root
+{
+
+  --color-primary: #E91E63;
+  --color-primary-contrast: #ffffff;
+
+
+  --color-primary-hover: var(--color-primary-light-1);
+  --color-primary-active: var(--color-primary-light-2);
+
+  --color-primary-dark-1: color-mix(in srgb, #E91E63 90%, black);
+  --color-primary-dark-2: color-mix(in srgb, #E91E63 80%, black);
+  --color-primary-dark-3: color-mix(in srgb, #E91E63 70%, black);
+  --color-primary-dark-4: color-mix(in srgb, #E91E63 60%, black);
+  --color-primary-dark-5: color-mix(in srgb, #E91E63 50%, black);
+  --color-primary-dark-6: color-mix(in srgb, #E91E63 40%, black);
+  --color-primary-dark-7: color-mix(in srgb, #E91E63 30%, black);
+
+  --color-primary-light-1: color-mix(in srgb, #E91E63 90%, white);
+  --color-primary-light-2: color-mix(in srgb, #E91E63 80%, white);
+  --color-primary-light-3: color-mix(in srgb, #E91E63 70%, white);
+  --color-primary-light-4: color-mix(in srgb, #E91E63 60%,  white); 
+  --color-primary-light-5: color-mix(in srgb, #E91E63 50%, white);
+  --color-primary-light-6: color-mix(in srgb, #E91E63 40%, white);
+  --color-primary-light-7: color-mix(in srgb, #E91E63 30%, white);
+
+  --color-primary-alpha-10: color-mix(in srgb, #E91E63 10%, transparent);
+  --color-primary-alpha-20: color-mix(in srgb, #E91E63 20%, transparent);
+  --color-primary-alpha-30: color-mix(in srgb, #E91E63 30%, transparent);
+  --color-primary-alpha-40: color-mix(in srgb, #E91E63 40%, transparent);
+  --color-primary-alpha-50: color-mix(in srgb, #E91E63 50%, transparent);
+  --color-primary-alpha-60: color-mix(in srgb, #E91E63 60%, transparent);
+  --color-primary-alpha-70: color-mix(in srgb, #E91E63 70%, transparent);
+  --color-primary-alpha-80: color-mix(in srgb, #E91E63 80%, transparent); 
+  --color-primary-alpha-90: color-mix(in srgb, #E91E63 90%, transparent);
+
+}
+
+.page-footer
+{
+  background-color: #3f104d;
+  color: white;
+
+  background: linear-gradient(
+    90deg,
+    rgba(178, 0, 0, 1) 0%,
+    rgba(178, 108, 0, 1) 10%,
+    rgba(146, 155, 23, 1) 20%,
+    rgba(55, 154, 52, 1) 30%,
+    rgba(44, 153, 151, 1) 40%,
+    rgba(33, 141, 158, 1) 50%,
+    rgba(20, 89, 167, 1) 60%,
+    rgba(67, 15, 169, 1) 70%,
+    rgba(130, 8, 174, 1) 80%,
+    rgba(176, 5, 152, 1) 90%,
+    rgba(178, 0, 0, 1) 100%
+  );
+}

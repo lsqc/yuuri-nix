@@ -23,13 +23,13 @@
         "plugins/viaversion.jar" = builtins.fetchurl {
           url = "https://cdn.modrinth.com/data/P1OZGk5p/versions/9iJiFoFk/ViaVersion-5.12.4-SNAPSHOT.jar?mr_download_reason=standalone&mr_game_version=26.3&mr_loader=velocity";
           name = "velocity.jar";
-          sha256 = "0w1glnjyhy279631pg8bfshfpgm2x6lvfazfbs7j6x76wg47dnw9";
+          sha256 = "1bl2nff4xhg6l1jfwaxxl7asg6azv613wjfbfmarviqqss50pqia";
         };
 
         "plugins/viabackwards.jar" = builtins.fetchurl {
           url = "https://cdn.modrinth.com/data/NpvuJQoq/versions/Z5xofDU6/ViaBackwards-5.12.3.jar?mr_download_reason=standalone&mr_game_version=26.3&mr_loader=velocity";
           name = "viabackwards.jar";
-          sha256 = "1p7c7vrqycldy13x0pw2lyfil82yxy3p9zhp978s1jc4sxcml221";
+          sha256 = "1izcdi5ys818hmz1nq6rygyf70651c48jx1zsi5blxkzar4yz8c1";
         };
 
         # "plugins/luckperms.jar" = builtins.fetchurl {

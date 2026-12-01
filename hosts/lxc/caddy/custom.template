@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{{.Host}} :: index of {{.Path}}</title>
+</head>
+<style>
+html{
+    #background-color: #2c2c2c;
+    background-color: blue;
+    font-style:italic;
+    color:yellow;
+}
+a {
+    text-decoration:underline;
+    text-decoration-color:magenta;
+    text-decoration-style:wavy;
+}
+th,tr,table {
+    background-color:lime;
+    color:black;
+    border:2px solid purple;
+}
+th{
+    color:white;
+    text-transform:uppercase;
+    font-weight:bold;
+    background-color:#E91E63;
+}
+
+</style>
+<body>
+    <h1 style='font-weight:bold;text-decoration:underline;text-decoration-color:red;'>index of {{.Path}}</h1>
+    <hr>
+    <table>
+        <tr>
+          <th>type</th>
+          <th>name</th>
+          <th>modified</th>
+          <th>size</th>
+          <th>formatted_size</th>
+        </tr>
+        {{range .Items}}
+        <tr>
+           <td style='font-weight:bold;color:blue'>{{if .IsDir}}dir{{else}}file{{end}}</td>
+           <td><a href="{{.URL}}">{{.Name}}</a></td>
+           <td>{{.ModTime}}</td>
+           <td>{{.Size }}</td>
+           <td>{{.HumanSize }}</td>
+        </tr>
+        {{end}}
+     </table>
+</body>
+</html>

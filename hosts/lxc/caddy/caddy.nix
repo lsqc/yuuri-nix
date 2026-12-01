@@ -1,4 +1,5 @@
 {
+  pkgs,
   hostConfig,
   inputs,
   hosts,
@@ -77,6 +78,7 @@ in
 
       "ntfy.yuuri.nya.vodka" = {
         extraConfig = ''
+          ${ip-whitelist}
           handle {
             reverse_proxy http://[${hosts.lxc.monitoring.ip}]:5005
           }
@@ -88,6 +90,16 @@ in
           ${ip-whitelist}
           handle {
             reverse_proxy http://[${hosts.lxc.jellyfin.ip}]:8096
+          }
+        '';
+      };
+      "λ.nya.vodka" = {
+        extraConfig = ''
+          handle {
+            root /var/www/lambda
+            file_server {
+              browse ${./custom.template}
+            }
           }
         '';
       };

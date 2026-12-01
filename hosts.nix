@@ -33,7 +33,7 @@ in
       ip = "${prefixes.services.literal}::40";
     };
 
-    prometheus = {
+    monitoring = {
       ip = "${prefixes.services.literal}::37";
     };
 

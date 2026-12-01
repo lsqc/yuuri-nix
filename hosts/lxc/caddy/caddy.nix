@@ -70,7 +70,15 @@ in
       "grafana.yuuri.nya.vodka" = {
         extraConfig = ''
           handle {
-            reverse_proxy http://[${hosts.lxc.prometheus.ip}]:${toString inputs.self.nixosConfigurations.prometheus.config.services.grafana.settings.server.http_port}
+            reverse_proxy http://[${hosts.lxc.monitoring.ip}]:${toString inputs.self.nixosConfigurations.monitoring.config.services.grafana.settings.server.http_port}
+          }
+        '';
+      };
+
+      "ntfy.yuuri.nya.vodka" = {
+        extraConfig = ''
+          handle {
+            reverse_proxy http://[${hosts.lxc.monitoring.ip}]:5005
           }
         '';
       };

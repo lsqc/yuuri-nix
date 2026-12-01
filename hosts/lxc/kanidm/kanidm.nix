@@ -111,8 +111,8 @@ in
           imageFile = ../../../assets/icons/grafana.svg;
           preferShortUsername = true;
 
-          originUrl = "${inputs.self.nixosConfigurations.prometheus.config.services.grafana.settings.server.root_url}/login/generic_oauth";
-          originLanding = "${inputs.self.nixosConfigurations.prometheus.config.services.grafana.settings.server.root_url
+          originUrl = "${inputs.self.nixosConfigurations.monitoring.config.services.grafana.settings.server.root_url}/login/generic_oauth";
+          originLanding = "${inputs.self.nixosConfigurations.monitoring.config.services.grafana.settings.server.root_url
           }";
 
           basicSecretFile = config.age.secrets.grafana-oidc-client-secret.path;

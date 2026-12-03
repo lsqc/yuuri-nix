@@ -1,5 +1,4 @@
 {
-  pkgs,
   hostConfig,
   inputs,
   hosts,

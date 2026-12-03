@@ -4,6 +4,7 @@
 {
   imports = [
     ./caddy.nix
+    ./go-away.nix
   ];
 
   networking = {

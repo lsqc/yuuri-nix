@@ -41,8 +41,13 @@ in
       "git.nya.vodka" = {
         extraConfig = ''
           handle {
-            reverse_proxy http://[${hosts.lxc.forgejo.ip}]:${toString inputs.self.nixosConfigurations.forgejo.config.services.forgejo.settings.server.HTTP_PORT}
+            reverse_proxy http://[::1]:1443 {
+              header_up Host git.nya.vodka
+            }
           }
+          # handle {
+          #   reverse_proxy http://[${hosts.lxc.forgejo.ip}]:${toString inputs.self.nixosConfigurations.forgejo.config.services.forgejo.settings.server.HTTP_PORT}
+          # }
 
           ${handle-logo "/assets/img/logo.svg"}
         '';

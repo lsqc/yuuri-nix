@@ -1,5 +1,6 @@
 {
   config,
+  opts,
   hostConfig,
   ...
 }:
@@ -37,12 +38,12 @@
         server = rec {
 
           HTTP_ADDR = hostConfig.ip;
-          DOMAIN = "git.nya.vodka";
+          DOMAIN = opts.forgejo.domain;
           ROOT_URL = "https://${DOMAIN}";
           HTTP_PORT = 5000;
 
           START_SSH_SERVER = true;
-          SSH_DOMAIN = "git.nya.vodka";
+          SSH_DOMAIN = opts.forgejo.domain;
           SSH_LISTEN_HOST = hostConfig.ip;
           SSH_PORT = 2222;
         };

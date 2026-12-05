@@ -8,6 +8,10 @@ let
       domain = "id.nya.vodka";
       url = "https://${domain}";
     };
+    forgejo = rec {
+      domain = "git.nya.vodka";
+      url = "https://${domain}";
+    };
   };
 
   commonModules = rec {

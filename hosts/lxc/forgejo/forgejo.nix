@@ -1,4 +1,5 @@
 {
+  lib,
   config,
   opts,
   hostConfig,
@@ -42,10 +43,10 @@
           ROOT_URL = "https://${DOMAIN}";
           HTTP_PORT = 5000;
 
-          START_SSH_SERVER = true;
-          SSH_DOMAIN = opts.forgejo.domain;
-          SSH_LISTEN_HOST = hostConfig.ip;
-          SSH_PORT = 2222;
+          # START_SSH_SERVER = true;
+          # SSH_DOMAIN = "ssh." + opts.forgejo.domain;
+          # SSH_LISTEN_HOST = hostConfig.ip;
+          # SSH_PORT = lib.lists.head config.services.openssh.ports;
         };
       };
     };

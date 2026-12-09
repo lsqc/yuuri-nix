@@ -15,6 +15,7 @@ in
   imports = [
     ./users.nix
     ./prometheus.nix
+    ./ssh.nix
   ];
 
   system.stateVersion = "26.11";
@@ -32,19 +33,7 @@ in
     ];
   };
 
-  services = {
-
-    openssh = {
-      enable = true;
-      settings = {
-        UseDns = true;
-        PasswordAuthentication = false;
-        PermitRootLogin = "prohibit-password";
-      };
-    };
-
-    resolved.enable = true;
-  };
+  services.resolved.enable = true;
 
   networking = {
     firewall = {
@@ -84,4 +73,6 @@ in
       };
     };
   };
+  # TODO: PQ
+  age.identityPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
 }

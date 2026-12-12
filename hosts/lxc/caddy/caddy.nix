@@ -6,7 +6,7 @@
 }:
 
 let
-  prefixes = import ../../../common/prefixes.nix;
+  prefixes = import ../../../common/networking/prefixes.nix;
 
   ip-whitelist = ''
     @blocked not remote_ip ${prefixes.base.cidr}

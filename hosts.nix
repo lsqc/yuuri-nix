@@ -1,5 +1,5 @@
 let
-  prefixes = import ./common/prefixes.nix;
+  prefixes = import ./common/networking/prefixes.nix;
 in
 {
   other = {

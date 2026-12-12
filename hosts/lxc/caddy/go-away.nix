@@ -5,7 +5,7 @@
 }:
 
 let
-  prefixes = import ../../../common/prefixes.nix;
+  prefixes = import ../../../common/networking/prefixes.nix;
   format-yaml = pkgs.formats.yaml { };
   go-away-module = pkgs.buildGoModule {
     pname = "go-away";

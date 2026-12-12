@@ -14,6 +14,7 @@ in
     create = {
       ip = "${prefixes.services.literal}::42";
     };
+
   };
 
   lxc = {
@@ -51,6 +52,13 @@ in
 
     murmur = {
       ip = "${prefixes.services.literal}::1312";
+    };
+
+    ns1 = {
+      ip = "${prefixes.services.literal}::53";
+    };
+    ns2 = {
+      ip = "${prefixes.services.literal}::54";
     };
   };
 

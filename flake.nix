@@ -13,6 +13,11 @@
     kirikae.url = "git+https://git.sr.ht/~xqtc/kirikae";
 
     nix-minecraft.url = "github:Infinidoge/nix-minecraft";
+
+    dns = {
+      url = "github:kirelagin/dns.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

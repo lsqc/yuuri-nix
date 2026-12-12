@@ -112,8 +112,7 @@ in
           preferShortUsername = true;
 
           originUrl = "${inputs.self.nixosConfigurations.monitoring.config.services.grafana.settings.server.root_url}/login/generic_oauth";
-          originLanding = "${inputs.self.nixosConfigurations.monitoring.config.services.grafana.settings.server.root_url
-          }";
+          originLanding = "${inputs.self.nixosConfigurations.monitoring.config.services.grafana.settings.server.root_url}/login/generic_oauth";
 
           basicSecretFile = config.age.secrets.grafana-oidc-client-secret.path;
 

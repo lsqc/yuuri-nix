@@ -57,9 +57,16 @@
                 {
                   alert = "InstanceDown";
                   expr = "up == 0";
-                  for = "2m";
+                  for = "1m";
                   labels.severity = "critical";
                   annotations.summary = "{{ $labels.instance }} ({{ $labels.job }}) is down";
+                }
+                {
+                  alert = "SystemdServiceFailed";
+                  expr = ''node_systemd_unit_state{state="failed"} == 1'';
+                  for = "1m";
+                  labels.severity = "critical";
+                  annotations.summary = "{{ $labels.name }} failed on {{ $labels.instance }}";
                 }
               ];
             }

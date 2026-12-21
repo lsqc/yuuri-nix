@@ -21,10 +21,12 @@ jobs:
 
       - run: |
           export PATH=/run/current-system/sw/bin:/nix/var/nix/profiles/default/bin:$PATH
+          URL="https://lsqc:${TOKEN}@git.nya.vodka/lsqc/yuuri-nix.git"
 
           git config user.name forgejo-ci
           git config user.email forgejo-ci@git.nya.vodka
 
-          git remote set-url origin "https://lsqc:${TOKEN}@git.nya.vodka/lsqc/yuuri-nix.git"
+          git remote set-url origin "$URL"
           git commit -a -m 'nix flake update'
-          git push origin HEAD:trunk 
+          git pull --rebase "$URL" trunk
+          git push "$URL" HEAD:trunk

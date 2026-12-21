@@ -13,8 +13,10 @@
       enable = true;
       runtimes.host = true;
       hostPackages = with pkgs; [
+        bash
         git
         nix
+        nodejs
       ];
       settings = {
         runner.labels = [

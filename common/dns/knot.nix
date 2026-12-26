@@ -6,7 +6,10 @@
 }:
 
 let
-  zones = [ "yuuri.ip.nya.vodka" ];
+  zones = [
+    "yuuri.ip.nya.vodka"
+    "nya.dn42"
+  ];
   dns = inputs.dns;
 in
 {
@@ -86,7 +89,7 @@ in
 
         ];
         file = pkgs.writeText "${zone}.zone" (
-          dns.lib.toString zone (import ./zones/yuuri.ip.nya.vodka.nix { inherit hosts; })
+          dns.lib.toString zone (import ./zones/${zone}.nix { inherit hosts; })
         );
         template = "default";
         dnssec-signing = "on";

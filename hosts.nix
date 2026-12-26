@@ -1,64 +1,68 @@
 let
   prefixes = import ./common/networking/prefixes.nix;
 in
+with prefixes;
 {
   other = {
     resolver = {
-      ip = "${prefixes.services.literal}::10";
+      ip = "${services.literal}::10";
     };
 
     dn42 = {
-      ip = "${prefixes.services.literal}::d42";
+      ip = "${services.literal}::d42";
     };
 
     create = {
-      ip = "${prefixes.services.literal}::42";
+      ip = "${services.literal}::42";
     };
 
   };
 
   lxc = {
     caddy = {
-      ip = "${prefixes.services.literal}::6d";
+      ip = "${services.literal}::6d";
     };
 
     forgejo = {
-      ip = "${prefixes.services.literal}::f30";
+      ip = "${services.literal}::f30";
     };
 
     kanidm = {
-      ip = "${prefixes.services.literal}::41d";
+      ip = "${services.literal}::41d";
     };
 
     velocity = {
-      ip = "${prefixes.services.literal}::40";
+      ip = "${services.literal}::40";
     };
 
     monitoring = {
-      ip = "${prefixes.services.literal}::37";
+      ip = "${services.literal}::37";
     };
 
     minecraft = {
-      ip = "${prefixes.services.literal}::41";
+      ip = "${services.literal}::41";
     };
 
     jellyfin = {
-      ip = "${prefixes.services.literal}::31f1";
+      ip = "${services.literal}::31f1";
     };
 
     forgejo-runner = {
-      ip = "${prefixes.services.literal}::111";
+      ip = "${services.literal}::111";
     };
 
     murmur = {
-      ip = "${prefixes.services.literal}::1312";
+      ip = "${services.literal}::1312";
     };
 
     ns1 = {
-      ip = "${prefixes.services.literal}::53";
+      ip = "${services.literal}::53";
+      dn42-ip = "${dn42.literal}:53::1";
     };
+
     ns2 = {
-      ip = "${prefixes.services.literal}::54";
+      ip = "${services.literal}::54";
+      dn42-ip = "${dn42.literal}:53::2";
     };
   };
 

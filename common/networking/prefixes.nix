@@ -13,4 +13,9 @@ rec {
     literal = "${base.literal}01:64";
     cidr = "${literal}::/96";
   };
+
+  dn42 = rec {
+    literal = "fd42:420:3967";
+    cidr = "${literal}::/48";
+  };
 }

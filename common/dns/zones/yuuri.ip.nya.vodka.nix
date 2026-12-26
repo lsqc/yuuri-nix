@@ -6,7 +6,9 @@
     adminEmail = "dns@nya.vodka";
     serial = 1;
   };
+
   useOrigin = false;
+
   NS = [
     "ns1.yuuri.ip.nya.vodka."
     "ns2.yuuri.ip.nya.vodka."

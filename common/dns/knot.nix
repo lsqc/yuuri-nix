@@ -9,6 +9,7 @@ let
   zones = [
     "yuuri.ip.nya.vodka"
     "nya.dn42"
+    "7.6.9.3.0.2.4.0.2.4.d.f.ip6.arpa"
   ];
   dns = inputs.dns;
 in

@@ -20,6 +20,9 @@ in
   ];
 
   subdomains = {
+    fsn.subdomains = {
+      router = host "${prefixes.dn42.literal}::1";
+    };
     ns1 = host "${prefixes.dn42.literal}:53::1";
 
     ns2 = host "${prefixes.dn42.literal}:53::2";

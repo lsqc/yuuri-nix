@@ -18,4 +18,9 @@ rec {
     literal = "fd42:420:3967";
     cidr = "${literal}::/48";
   };
+
+  dn42-public = rec {
+    literal = "fd00";
+    cidr = "${literal}::/8";
+  };
 }

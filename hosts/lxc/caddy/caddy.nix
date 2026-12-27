@@ -8,6 +8,12 @@
 let
   prefixes = import ../../../common/networking/prefixes.nix;
 
+  dn42-whitelist = ''
+    @dn42 not remote_ip ${prefixes.dn42-public.cidr}
+    handle @dn42 {
+      respond "This service can only be accessed from the dn42 network" 403
+    }
+  '';
   ip-whitelist = ''
     @blocked not remote_ip ${prefixes.base.cidr}
     handle @blocked {
@@ -97,6 +103,7 @@ in
           }
         '';
       };
+
       "λ.nya.vodka" = {
         extraConfig = ''
           handle {
@@ -104,6 +111,15 @@ in
             file_server {
               browse ${./custom.template}
             }
+          }
+        '';
+      };
+
+      "nya.dn42" = {
+        extraConfig = ''
+          ${dn42-whitelist}
+          handle {
+            respond "OK" 200
           }
         '';
       };

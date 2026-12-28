@@ -21,7 +21,7 @@ with prefixes;
   lxc = {
     caddy = {
       ip = "${services.literal}::6d";
-      dn42-ip = "${dn42.literal}::10";
+      dn42-ip = "${dn42.literal}::2";
     };
 
     forgejo = {

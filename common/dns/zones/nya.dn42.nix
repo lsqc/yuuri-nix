@@ -19,14 +19,16 @@ in
     "ns2.nya.dn42"
   ];
 
-  AAAA = [ "${prefixes.dn42.literal}::2" ];
+  AAAA = [ "${hosts.lxc.caddy.dn42-ip}" ];
 
   subdomains = {
     fsn.subdomains = {
       router = host "${prefixes.dn42.literal}::1";
     };
 
-    ns1 = host "${prefixes.dn42.literal}:53::1";
-    ns2 = host "${prefixes.dn42.literal}:53::2";
+    ns1 = host hosts.lxc.ns1.dn42-ip;
+    ns2 = host hosts.lxc.ns2.dn42-ip;
+
+    caddy = host hosts.lxc.caddy.dn42-ip;
   };
 }
